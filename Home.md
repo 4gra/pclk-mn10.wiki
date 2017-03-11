@@ -4,7 +4,7 @@
  * usb sniffing of some sort
  * some fiddling with pyUSB (because why not)
  * ...
- * profit?
+ * profit? (lawyers: I'm joking)
 
 
 # Hardware:
