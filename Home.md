@@ -4,3 +4,8 @@ My stupid plan:
  * usb sniffing of some sort
  * ...
  * profit?
+
+The USB device:
+
+     Vendor 054C
+    Product 0034
