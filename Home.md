@@ -89,6 +89,11 @@ Output data from repeated read() seems at times almost completely random (though
 Lots more to discover.  I can't get it to do anything else yet (source switching would be a good next win), but I've barely tried.
 
 
+## Also compatible with...
+
+Looks like they made a PCLK-MN10a and a PCLK-MN20 using supersets of the MN10's functionality. So I assume these should work with the same USB commands, but I have no way of knowing.
+
+
 ## References
  - http://web.archive.org/web/20151127003611/http://benoit.papillault.free.fr/usbsnoop/
  - https://github.com/walac/pyusb/blob/master/docs/tutorial.rst#id8
