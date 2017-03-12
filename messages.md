@@ -10,7 +10,7 @@ All messages in _and_ out seem to start with a length (OUT lengths 4-6, IN lengt
     [0x00,0x60,0x12] <- dunno
     [0x00,0x60,0x02] <- dunno
 
-...perhaps some were not captured erroneously, but 'on' _does not work_ with a [0x03] prefix, so...
+...perhaps some were captured erroneously, but 'on' _does not work_ with a [0x03] prefix, so...
 
 ## Inbound (device -> host) messages
 
