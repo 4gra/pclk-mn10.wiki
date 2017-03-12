@@ -1,15 +1,20 @@
 # My stupid plan:
 
  * Windows 2000(!) VM + M-Crew
- * usb sniffing of some sort
+   * success! even though none of the installers seemed to work.
+ * usb sniffing
+   * success! here are the [raw usb logs](https://gist.github.com/4gra/9979731c39e9c0f1110e26b98a43a91c) and here are all the [output commands](https://gist.github.com/4gra/50a97560c7220c8e2594231172530a75)
  * some fiddling with pyUSB (because why not)
+   * success! we have limited device control.
+ * mapping functions, etc.
  * ...
  * profit? (lawyers: I'm joking)
 
+There is bound to be a more intelligent way to do most of this stuff but I'm just stumbling around for fun.
 
-# Hardware:
+# PyUSB 
 
-PyUSB [tutorial](https://github.com/walac/pyusb/blob/master/docs/tutorial.rst) boilerplate seems to work...
+The [tutorial](https://github.com/walac/pyusb/blob/master/docs/tutorial.rst) boilerplate seems to work...
 
     DEVICE ID 054c:0034 on Bus 020 Address 012 =================
      bLength                :   0x12 (18 bytes)
@@ -60,4 +65,25 @@ PyUSB [tutorial](https://github.com/walac/pyusb/blob/master/docs/tutorial.rst) b
            wMaxPacketSize   :   0x40 (64 bytes)
            bInterval        :    0x0
 
-now what? 
+## now what?
+
+Some random commands that I sniffed seem to work when replayed:
+
+    write(0x00,0x60,0x00), read()
+
+turns it on!
+
+    write([0x04,0x00,0x60,0xc0,0x2f]), read()
+    write([0x04,0x00,0x60,0x90,0x26]), read()
+    write([0x04,0x00,0x60,0xb0,0x26]), read()
+
+(no more, no less) turns it off... is it mere coincidence that ASCII 0x4F, 0x46, 0x46 would read 'OFF'?
+
+### reading data
+
+Output data from repeated read() seems at times almost completely random (though the first int clearly contains the message length) but it _does_ have something to do with the state of the hifi device behind the link; the message length increases significantly I fiddle with the controls.  I captured [some output]() but lost the full log.  
+
+
+### ...
+
+Lots more to discover.  I can't get it to do anything else yet (source switching would be a good next win), but I've barely tried.
