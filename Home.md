@@ -87,3 +87,9 @@ Output data from repeated read() seems at times almost completely random (though
 ### ...
 
 Lots more to discover.  I can't get it to do anything else yet (source switching would be a good next win), but I've barely tried.
+
+
+## References
+ - http://web.archive.org/web/20151127003611/http://benoit.papillault.free.fr/usbsnoop/
+ - https://github.com/walac/pyusb/blob/master/docs/tutorial.rst#id8
+ - https://learn.adafruit.com/hacking-the-kinect/command-number-1-and-2-led-blinky
