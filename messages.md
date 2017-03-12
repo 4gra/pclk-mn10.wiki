@@ -1,0 +1,156 @@
+It's not yet clear to me if there's necessarily any connection between reads from and writes to the device.  It seems that many outbound commands return one of a set of 'status' messages rather than explicit acknowledgement.  Also I haven't actually yet tried to get the device to do anything but turn on and off, so this is all subject to change I guess...
+
+## Common information
+
+All messages in _and_ out seem to start with a length (OUT lengths 4-6, IN lengths 4?-28 seen in the wild).  Byte #2 is always 0x00 so far as I've found.
+
+...apart from three 3-byte outliers with no length prefix, which I captured and one of which I am using:
+
+    [0x00,0x60,0x00] <- this is the 'on' sequence
+    [0x00,0x60,0x12] <- dunno
+    [0x00,0x60,0x02] <- dunno
+
+...perhaps some were not captured erroneously, but 'on' _does not work_ with a [0x03] prefix, so...
+
+## Inbound (device -> host) messages
+
+I'm not even sure yet how to categorise the return messages but let's have a play.  Easiest determinant is message length which could of course yield false positives... however:
+
+### Length 4
+
+Seen occasionally from libusb use in response to on/off/nop commands, e.g.
+
+    04 00 10 98 d8
+
+ and _very_ frequently in the captures, e.g.
+
+    04 00 18 cb f0
+    04 00 18 c8 f0
+    04 00 18 c8 2e
+    04 00 12 c2 d2
+    04 00 18 cf f0
+    04 00 10 98 f0
+    04 00 18 ca f0
+    04 00 18 c9 f0
+    04 00 12 c2 d2
+    04 00 18 cb f0
+    04 00 18 c8 f0
+    04 00 18 c8 2e
+    04 00 12 b8 f0
+    04 00 12 c2 d2
+    04 00 18 b0 e0
+    04 00 18 90 e0
+    04 00 60 c0 6a
+
+Perhaps there's some state, and they should be taken together.  Or not.
+
+### Length 13 (0x0d)
+
+These seem to be time/status messages, I've seen only two types:
+
+#### Type 1: "0xca" AKA 'time'
+
+often seen in 'rotation' with 20-byte messages and occasional 4-byte ones.
+
+    0d 00 18 ca 63 01 ff ff ff ff 15 2a 26 06 <- time and (?)status
+    0d 00 18 ca 63 01 ff ff ff ff 15 2a 26 06
+    0d 00 18 ca 63 01 ff ff ff ff 15 2a 27 06
+    0d 00 18 ca 63 01 ff ff ff ff 15 2a 27 06
+
+and captured subsequently from libusb:
+
+    0d 00 18 ca 63 01 ff ff ff ff 12 1c 12 00
+    0d 00 18 ca 63 01 ff ff ff ff 12 1c 13 00
+    0d 00 18 ca 63 01 ff ff ff ff 12 1c 14 00
+
+Format:
+
+    0: length (all messages)
+    1: zero   (all messages)
+    2: 0x18 ??
+    3: 0xca ??
+    4: 0x63 ??
+    5: 0x01 ??
+    6: 0xff ??
+    7: 0xff ??
+    8: 0xff ??
+    9: 0xff ??
+    A: hours
+    B: minutes
+    C: seconds
+    D: 0 or 6 ??
+
+#### Type 2: "0xc9" aka 'not time'
+
+    0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30
+    0d 00 18 c9 e0 00 00 00 20 20 20 20 20 20
+
+### Length 0x12 / 18
+
+Not seen these frequently. TBC.
+
+    12 01 10 01 ff 00 00 40 4c 05 34 00 00 01 01 02
+
+    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+
+    12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
+    12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
+
+    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+
+### Length 0x14 / 20  
+
+These are frequently returned seemingly 'in rotation' with 'time' responses.  They seem quite repetitive:
+
+    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
+    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
+    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
+    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
+    [...]
+
+also seen in libusb responses:
+
+    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 00 32 38 ff
+    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 02 32 38 ff
+    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 00 32 38 ff
+    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 02 32 38 ff
+    [...]
+
+#### Weird Rotations
+
+Repeatedly sending the 'on' command and performing four reads (other commands do similar):
+
+    >> 00 60 00
+     < 0d 00 18 ca 63 01 ff ff ff ff 16 1f 26 00
+     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 00 33 31 ff
+     < 0d 00 18 ca 63 01 ff ff ff ff 16 1f 27 00
+     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 01 33 31 ff
+
+    >> 00 60 00
+     < 0d 00 18 ca 63 01 ff ff ff ff 16 1f 28 00
+     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 00 33 31 ff
+     < 0d 00 18 ca 63 01 ff ff ff ff 16 1f 29 00
+     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 01 33 31 ff
+
+    >> 00 60 00
+     < 04 00 18 cb f0
+     < 04 00 18 c8 f0
+     < 0d 00 18 ca 63 01 ff ff ff ff 16 20 03 00
+     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 02 33 32 ff
+
+    >> 00 60 00
+     < 04 00 18 ca f0
+     < 04 00 10 98 f0
+     < 04 00 18 c9 f0
+     < 04 00 12 b8 f0
+
+!?!?
+
+#### Longer ...
+
+Lots of longer responses which almost certainly include such data as CD- and MD-text, FM presets, etc.
+
+TBC
