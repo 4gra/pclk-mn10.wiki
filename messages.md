@@ -1,5 +1,7 @@
 It's not yet clear to me if there's necessarily any connection between reads from and writes to the device.  It seems that many outbound commands return one of a set of 'status' messages rather than explicit acknowledgement.  Also I haven't actually yet tried to get the device to do anything but turn on and off, so this is all subject to change I guess...
 
+Also it now seems 100% clear that not all the data uses whole bytes. I hope not everything will need to be replaced with binary readouts since we can see, e.g. obvious decimal time values occupying whole bytes.
+
 ## Common information
 
 All messages in _and_ out seem to start with a length (OUT lengths 4-6, IN lengths 4?-28 seen in the wild).  Byte #2 is always 0x00 so far as I've found.
@@ -47,6 +49,29 @@ Seen occasionally from libusb use in response to on/off/nop commands, e.g.
 
 Perhaps there's some state, and they should be taken together.  Or not.
 
+### Length 5
+
+Status updates?  Triggered after a change in volume, appear amongst other reads:
+
+    # vol min->min
+    < 05 00 18 cf c0 00
+    < 05 00 18 a4 c0 00
+
+This pair seem to be sent even on a "nop" volume change. 
+
+    # vol 1->min
+    < 05 00 18 c8 c7 00
+    # vol min->1
+    < 05 00 18 c8 c7 08
+    # vol 1->2
+    < 05 00 18 c8 c7 10
+    # vol max->30
+    < 05 00 18 c8 c7 f0
+    # vol 30->max
+    < 05 00 18 c8 c7 f8
+
+No prizes for guessing this encodes volume level updates.  Weird that they don't appear any other time - there must be a way of requesting this information.
+
 ### Length 13 (0x0d)
 
 These seem to be time/status messages, I've seen only two types:
@@ -88,21 +113,30 @@ Format:
     0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30
     0d 00 18 c9 e0 00 00 00 20 20 20 20 20 20
 
+
+### Length 0x0e / 15
+
+These appear singly or in pairs following amidst blocks of changes - multiple volume changes in one second do not generate multiple events.  Changing volume level to/from any value, any number of times in one read, produces one of:
+
+    < 0e 00 18 03 e0 00 01 08 00 ff f0 ff ff ff ff
+    < 0e 00 18 03 e0 00 01 08 00 ff ff ff ff ff ff
+
+
 ### Length 0x12 / 18
 
 Not seen these frequently. TBC.
 
-    12 01 10 01 ff 00 00 40 4c 05 34 00 00 01 01 02
+    < 12 01 10 01 ff 00 00 40 4c 05 34 00 00 01 01 02
 
-    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
-    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
-    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
 
-    12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
-    12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
+    < 12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
+    < 12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
 
-    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
-    12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
 
 ### Length 0x14 / 20  
 
@@ -121,6 +155,24 @@ also seen in libusb responses:
     14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 00 32 38 ff
     14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 02 32 38 ff
     [...]
+
+### Length 0x16 / 22
+
+These are generated in response to incoming remote codes, seemingly regardless of whether they have an effect or not:
+
+    # Miscellaneous button presses
+    < 16 00 18 c8 c1 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    < 16 00 18 cb c1 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    < 16 00 18 ca c1 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    < 16 00 18 c9 c1 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+    # Successive volume-down commands
+    < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 33 00 00 00 00
+    < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 32 00 00 00 00
+    < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 31 00 00 00 00
+    < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 30 00 00 00 00
+
+Note the decreasing volume encoded in the reply.
 
 #### Weird Rotations
 
