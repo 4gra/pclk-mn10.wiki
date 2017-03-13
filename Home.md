@@ -105,3 +105,9 @@ Looks like they made a PCLK-MN10a and a PCLK-MN20 using supersets of the MN10's 
  - http://web.archive.org/web/20151127003611/http://benoit.papillault.free.fr/usbsnoop/
  - https://github.com/walac/pyusb/blob/master/docs/tutorial.rst#id8
  - https://learn.adafruit.com/hacking-the-kinect/command-number-1-and-2-led-blinky
+
+
+## Surely not alone...
+
+I find it hard to believe nobody's been here before me. If I'm really lucky the PCLK-MN10 simply passes data through to the underlying device using a variant of one of their existing protocols which others have investigated in detail before, e.g. S-Link described by http://www.brian-patti.com/s-link/CAVuser.htm, but there's lots more reading to be done... if I care.
+
