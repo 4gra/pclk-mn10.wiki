@@ -147,6 +147,8 @@ Repeatedly sending the 'on' command and performing four reads (other commands do
      < 04 00 18 c9 f0
      < 04 00 12 b8 f0
 
+A [longer 'rotation'](https://gist.github.com/eca6ee5bc86975449f7db170dcef69b1) can be seen here.
+
 !?!?
 
 #### Longer ...
