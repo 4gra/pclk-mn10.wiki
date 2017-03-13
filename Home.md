@@ -1,3 +1,10 @@
+# Hardware
+
+This is being tested with:
+ - Mac & Linux hosts (should be fine on anything that will take libusb)
+ - PCLK-MN10 (should be at least partly compatible with PCLK-MN10a and PCLK-MN20 but I have no way of knowing)
+ - DHC-MD595 (should be compatible with anything that the above plug into but, again, I have no way of knowing)
+
 # My stupid plan:
 
  * Windows 2000(!) VM + M-Crew
