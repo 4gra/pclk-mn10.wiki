@@ -158,9 +158,9 @@ also seen in libusb responses:
 
 ### Length 0x16 / 22
 
-These are generated in response to incoming remote codes, seemingly regardless of whether they have an effect or not:
+These are generated in response to incoming remote _or_ local button codes, seemingly regardless of whether they have an effect or not:
 
-    # Miscellaneous button presses
+    # Miscellaneous button presses (a single button press can generate all of these)
     < 16 00 18 c8 c1 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
     < 16 00 18 cb c1 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
     < 16 00 18 ca c1 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -171,6 +171,7 @@ These are generated in response to incoming remote codes, seemingly regardless o
     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 32 00 00 00 00
     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 31 00 00 00 00
     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 30 00 00 00 00
+    # ll zz 18 c? c1 [code??   ] [ ?????            ] [volume] [ zeroes  ]
 
 Note the decreasing volume encoded in the reply.
 
