@@ -16,6 +16,9 @@ All messages in _and_ out seem to start with a length (OUT lengths 4-6, IN lengt
 
 I'm not even sure yet how to categorise the return messages but let's have a play.  Easiest determinant is message length which could of course yield false positives... however:
 
+ - It looks as if the messages of length 4, 0x0d, 0x14 are returned in some sort of loose rotation and are to some variable extent queued for the next read.
+ - It looks as if the messages of length 5 and 0x0e are returned during and after a change (in one case volume) has been made.
+
 ### Length 4
 
 Seen occasionally from libusb use in response to on/off/nop commands, e.g.
