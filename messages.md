@@ -114,7 +114,7 @@ Format:
     0d 00 18 c9 e0 00 00 00 20 20 20 20 20 20
 
 
-### Length 0x0e / 15
+### Length 0x0e / 14
 
 These appear singly or in pairs following amidst blocks of changes - multiple volume changes in one second do not generate multiple events.  Changing volume level to/from any value, any number of times in one read, produces one of:
 
