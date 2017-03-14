@@ -51,7 +51,7 @@ Perhaps there's some state, and they should be taken together.  Or not.
 
 ### Length 5
 
-Status updates?  Triggered after a change in volume, appear amongst other reads:
+Status updates / responses.  Triggered after a change in state.
 
     # vol min->min
     < 05 00 18 cf c0 00
@@ -76,51 +76,28 @@ No prizes for guessing this encodes volume level updates.  Weird that they don't
 
 These seem to be time/status messages, I've seen only two types:
 
-#### Type 1: "0xca" AKA 'time'
+#### Type 1: "0xca" AKA 'timestamp'
 
-often seen in 'rotation' with 20-byte messages and occasional 4-byte ones.
+returned from a periodic read, usually followed by a "0x14"-length message.
 
-    0d 00 18 ca 63 01 ff ff ff ff 15 2a 26 06 <- time and (?)status
-    0d 00 18 ca 63 01 ff ff ff ff 15 2a 26 06
-    0d 00 18 ca 63 01 ff ff ff ff 15 2a 27 06
-    0d 00 18 ca 63 01 ff ff ff ff 15 2a 27 06
-
-and captured subsequently from libusb:
-
-    0d 00 18 ca 63 01 ff ff ff ff 12 1c 12 00
-    0d 00 18 ca 63 01 ff ff ff ff 12 1c 13 00
-    0d 00 18 ca 63 01 ff ff ff ff 12 1c 14 00
-
-Format:
-
-    0: length (all messages)
-    1: zero   (all messages)
-    2: 0x18 ??
-    3: 0xca ??
-    4: 0x63 ??
-    5: 0x01 ??
-    6: 0xff ??
-    7: 0xff ??
-    8: 0xff ??
-    9: 0xff ??
-    A: hours
-    B: minutes
-    C: seconds
-    D: 0 or 6 ??
+    < 0d 00 18 ca 63 01 ff ff ff ff 15 2a 26 06 
+    < 0d 00 18 ca 63 01 ff ff ff ff 15 2a 27 06
+    # ll zz 1? ?? ?? ?? [ff ...   ] HH MM SS 0?
 
 #### Type 2: "0xc9" aka 'not time'
 
-    0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30
-    0d 00 18 c9 e0 00 00 00 20 20 20 20 20 20
-
+    < 0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30
+    < 0d 00 18 c9 e0 00 00 00 20 20 20 20 20 20
+    # ll zz 1? 
 
 ### Length 0x0e / 14
 
-These appear singly or in pairs following amidst blocks of changes - multiple volume changes in one second do not generate multiple events.  Changing volume level to/from any value, any number of times in one read, produces one of:
+These appear singly or in pairs only very occasionally following (blocks of) changes.  Changing volume level to/from any value, any number of times in one read, can produce one of:
 
     < 0e 00 18 03 e0 00 01 08 00 ff f0 ff ff ff ff
     < 0e 00 18 03 e0 00 01 08 00 ff ff ff ff ff ff
 
+These are the only two forms I've seen of this message regardless of device state.
 
 ### Length 0x12 / 18
 
@@ -175,37 +152,18 @@ These are generated in response to incoming remote _or_ local button codes, seem
 
 Note the decreasing volume encoded in the reply.
 
-#### Weird Rotations
+#### Rotations
 
-Repeatedly sending the 'on' command and performing four reads (other commands do similar):
+These are just an artifact of sending commands repeatedly.  Actually you'll get a timestamp and 0x14 every second if you just read.  A [long 'rotation'](https://gist.github.com/eca6ee5bc86975449f7db170dcef69b1) can be seen here.
 
-    >> 00 60 00
-     < 0d 00 18 ca 63 01 ff ff ff ff 16 1f 26 00
-     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 00 33 31 ff
-     < 0d 00 18 ca 63 01 ff ff ff ff 16 1f 27 00
-     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 01 33 31 ff
 
-    >> 00 60 00
-     < 0d 00 18 ca 63 01 ff ff ff ff 16 1f 28 00
-     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 00 33 31 ff
-     < 0d 00 18 ca 63 01 ff ff ff ff 16 1f 29 00
-     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 01 33 31 ff
+###  0x1c
 
-    >> 00 60 00
-     < 04 00 18 cb f0
-     < 04 00 18 c8 f0
-     < 0d 00 18 ca 63 01 ff ff ff ff 16 20 03 00
-     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 32 32 02 33 32 ff
+Returned on insertion of a new CD; contains CD-text amongst other data
 
-    >> 00 60 00
-     < 04 00 18 ca f0
-     < 04 00 10 98 f0
-     < 04 00 18 c9 f0
-     < 04 00 12 b8 f0
+    < 1c 00 10 98 e8 00 01 00 80 00 09 01 01 46 6c 79 00 00 00 00 00 00 00 00 00 00 00 00 00
+    # ll zz 1?                                F  l  y
 
-A [longer 'rotation'](https://gist.github.com/eca6ee5bc86975449f7db170dcef69b1) can be seen here.
-
-!?!?
 
 #### Longer ...
 
