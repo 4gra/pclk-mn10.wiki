@@ -11,6 +11,7 @@ This is being tested with:
    * success! even though none of the installers seemed to work.
  * usb sniffing
    * success! here are the [raw usb logs](https://gist.github.com/4gra/9979731c39e9c0f1110e26b98a43a91c) and here are all the [output commands](https://gist.github.com/4gra/50a97560c7220c8e2594231172530a75)
+   * I passed the logs through a bit of awk to give a nice [transcript](https://gist.github.com/1589890da8e3d6d60c8e73ef52cb4018).
    * I'd like to go back and run through some functions methodically, perhaps with a stopwatch, to collect better data now I know what I'm looking for.
  * some fiddling with pyUSB (because why not)
    * success! we have limited device control and, I think, all we need at the USB layer.
