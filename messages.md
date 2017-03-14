@@ -101,23 +101,25 @@ These are the only two forms I've seen of this message regardless of device stat
 
 ### Length 0x12 / 18
 
-Not seen these frequently. TBC.
+Returned frequently in response to state changes in bundles with 0x05, 0x16 and 0x0e.  These seem to hold the most 'state'.
+
+    < 05 00 18 c8 c7 10 
+    < 12 00 18 c8 e0 4f 50 54 49 43 41 4c 20 49 4e 32 00 00 00
+    < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 20 32 00 00 00 00
+    < 0e 00 18 03 e0 00 01 08 00 ff f0 ff ff ff ff
+    < 0e 00 18 03 e0 00 01 08 00 ff ff ff ff ff ff
+
+    # Some other unknown 0x12s; where byte three is '10' I think we can 
+    #  assume these to be 'second pages'.
 
     < 12 01 10 01 ff 00 00 40 4c 05 34 00 00 01 01 02
-
     < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
-    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
-    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
-
     < 12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
-    < 12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
-
-    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
     < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
 
 ### Length 0x14 / 20  
 
-These are frequently returned seemingly 'in rotation' with 'time' responses.  They seem quite repetitive:
+Returned once per second following a timestamp response.  They seem quite repetitive but also seem to contain some incrementing value.
 
     14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
     14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
@@ -155,7 +157,6 @@ Note the decreasing volume encoded in the reply.
 #### Rotations
 
 These are just an artifact of sending commands repeatedly.  Actually you'll get a timestamp and 0x14 every second if you just read.  A [long 'rotation'](https://gist.github.com/eca6ee5bc86975449f7db170dcef69b1) can be seen here.
-
 
 ###  0x1c
 
