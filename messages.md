@@ -14,6 +14,19 @@ All messages in _and_ out seem to start with a length (OUT lengths 4-6, IN lengt
 
 ...perhaps some were captured erroneously, but 'on' _does not work_ with a [0x03] prefix, so...
 
+## Outbound (host -> device) messages
+
+Despite my initial "fear" that there were compound commands incorporating multiple USB packets this doesn't seem to be the case, for simple one-shot controls at least.  Some examples scraped from the USB logs:
+
+                 power on: 00 06 00
+      power off (standby): 04 00 60 c0 2f
+       set source to 'CD': 07 00 60 c0 50 02 ff 00
+       set source to 'MD': 07 00 60 c0 50 04 ff 00
+     set source to 'TAPE': 07 00 60 c0 50 05 ff 00
+    set source to 'TUNER': 07 00 60 c0 50 00 ff 00
+
+I assume the source codes to be device-specific but also largely the same between devices given that there appears to be (a) some commonality between serial commands and IR remote control commands and (b) a high degree of commonality between the IR remote commands in various models of hifi device.
+
 ## Inbound (device -> host) messages
 
 I'm not even sure yet how to categorise the return messages but let's have a play.  Easiest determinant is message length which could of course yield false positives... however:
