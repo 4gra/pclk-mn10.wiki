@@ -93,7 +93,7 @@ turns it on!
 
 ### reading data
 
-Output data from repeated read() seemed at times almost completely random (though the first int clearly contains the message length) but it _does_ have something to do with the state of the hifi device behind the link; the message length increases significantly if I fiddle with the controls.  I captured [some output]() but lost the full log.  Mapping is being done in [Messages].
+Output data from repeated read() seemed at times almost completely random (though the first int clearly contains the message length) but it _does_ have something to do with the state of the hifi device behind the link; the message length increases significantly if I fiddle with the controls.  I captured [some output]() but lost the full log.  Mapping is being done in [[messages]].
 
 ### ...
 
