@@ -1,3 +1,9 @@
+## Currently-known commands
+
+As they're discovered, simple commands are being added to the [command list](https://github.com/4gra/pclk-mn10/blob/master/commands.json) as used by the control tool.
+
+## Discovery/understanding
+
 It's not yet clear to me if there's necessarily any connection between reads from and writes to the device.  It seems that many outbound commands return one of a set of 'status' messages rather than explicit acknowledgement.  Also I haven't actually yet tried to get the device to do anything but turn on and off, so this is all subject to change I guess...
 
 Also it now seems 100% clear that not all the data uses whole bytes. I hope not everything will need to be replaced with binary readouts since we can see, e.g. obvious decimal time values occupying whole bytes.
@@ -178,9 +184,8 @@ Returned on insertion of a new CD; contains CD-text amongst other data
     < 1c 00 10 98 e8 00 01 00 80 00 09 01 01 46 6c 79 00 00 00 00 00 00 00 00 00 00 00 00 00
     # ll zz 1?                                F  l  y
 
-
 #### Longer ...
 
 Lots of longer responses which almost certainly include such data as CD- and MD-text, FM presets, etc.
 
-TBC
+TBC...
