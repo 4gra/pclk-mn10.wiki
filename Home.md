@@ -89,17 +89,15 @@ turns it on!
     write([0x04,0x00,0x60,0x90,0x26]), read()
     write([0x04,0x00,0x60,0xb0,0x26]), read()
 
-(no more, no less) turns it off... is it mere coincidence that ASCII 0x4F, 0x46, 0x46 would read 'OFF'?
+(no more, no less) turns it off... is it mere coincidence that ASCII 0x4F, 0x46, 0x46 would read 'OFF'?  (As it turns out, yes, it is coincidence I think; the first command is all that's required, which leads me to question what the subsequent '26' commands are doing... I'm sure we'll find out at some point.)
 
 ### reading data
 
-Output data from repeated read() seems at times almost completely random (though the first int clearly contains the message length) but it _does_ have something to do with the state of the hifi device behind the link; the message length increases significantly I fiddle with the controls.  I captured [some output]() but lost the full log.  
-
+Output data from repeated read() seemed at times almost completely random (though the first int clearly contains the message length) but it _does_ have something to do with the state of the hifi device behind the link; the message length increases significantly if I fiddle with the controls.  I captured [some output]() but lost the full log.  Mapping is being done in [Messages].
 
 ### ...
 
-Lots more to discover.  I can't get it to do anything else yet (source switching would be a good next win), but I've barely tried.
-
+Lots more to discover.  Source switching turned out to be trivial, so other commands should follow very simply.
 
 ## Also compatible with...
 
