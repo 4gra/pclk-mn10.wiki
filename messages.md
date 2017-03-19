@@ -91,6 +91,13 @@ This pair seem to be sent even on a "nop" volume change.
 
 No prizes for guessing this encodes volume level updates.  Weird that they don't appear any other time - there must be a way of requesting this information.
 
+These match the outgoing volume commands, e.g.:
+
+    >> 05 00 60 c0 c8 18
+    <  05 00 18 c8 c7 18
+
+sets the volume to "3".
+
 ### Length 13 (0x0d)
 
 These seem to be time/status messages, I've seen only two types:
@@ -156,7 +163,7 @@ also seen in libusb responses:
 
 ### Length 0x16 / 22
 
-These are generated in response to incoming remote _or_ local button codes, seemingly regardless of whether they have an effect or not:
+These are generated in response to incoming remote _or_ local button codes, seemingly regardless of whether they have an effect or not.  It looks as if they inform the link of display updates, but it's not clear what form the non-visible updates take:
 
     # Miscellaneous button presses (a single button press can generate all of these)
     < 16 00 18 c8 c1 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -169,9 +176,9 @@ These are generated in response to incoming remote _or_ local button codes, seem
     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 32 00 00 00 00
     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 31 00 00 00 00
     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 31 30 00 00 00 00
-    # ll zz 18 c? c1 [code??   ] [ ?????            ] [volume] [ zeroes  ]
+    # ll zz 18 c? c1 [code??   ]  V  O  L  U  M  E        N  N [ zeroes  ]
 
-Note the decreasing volume encoded in the reply.
+Note the decreasing volume encoded in ASCII (the NN) in the reply.
 
 #### Rotations
 
