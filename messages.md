@@ -118,6 +118,8 @@ returned from a periodic read, usually followed by a "0x14"-length message.
 
 Some of these are identifiably radio presets:
 
+    <  0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30
+    <                        1     9  9  .  5  0
     <  0d 00 18 c9 e0 00 20 37 20 38 37 2e 35 30
     <                        7     8  7  .  5  0
     #  ll zz 1? ?? ?? zz preset [frequency MHz ]
