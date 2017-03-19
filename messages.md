@@ -169,6 +169,23 @@ also seen in libusb responses:
     14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 02 32 38 ff
     [...]
 
+They look like more time/display updates, be it playback or totals:
+
+    <  17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 32 00 35 39 00 03 00
+    <                  1     7                             2     5  9         
+    <  17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 33 00 30 30 00 03 00
+    <                  1     7                             3     0  0         
+    <  17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 33 00 30 31 00 03 00
+    <                  1     7                             3     0  1         
+    [...]
+
+    <  14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
+    <                                                2  1     4  2   
+    <  14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
+    <                                                2  1     4  2   
+
+Not certain what the alternating 00 / 01 (or 00 / 02) is - virtual "colons" perhaps.
+
 ### Length 0x16 / 22
 
 These are generated in response to incoming remote _or_ local button codes, seemingly regardless of whether they have an effect or not.  It looks as if they inform the link of display updates, but it's not clear what form the non-visible updates take:
