@@ -116,6 +116,12 @@ returned from a periodic read, usually followed by a "0x14"-length message.
     < 0d 00 18 c9 e0 00 00 00 20 20 20 20 20 20
     # ll zz 1? 
 
+Some of these are identifiably radio presets:
+
+    <  0d 00 18 c9 e0 00 20 37 20 38 37 2e 35 30
+    <                        7     8  7  .  5  0
+    #  ll zz 1? ?? ?? zz preset [frequency MHz ]
+
 ### Length 0x0e / 14
 
 These appear singly or in pairs only very occasionally following (blocks of) changes.  Changing volume level to/from any value, any number of times in one read, can produce one of:
