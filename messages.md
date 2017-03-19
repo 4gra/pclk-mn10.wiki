@@ -18,7 +18,7 @@ All messages in _and_ out seem to start with a length (OUT lengths 4-6, IN lengt
     [0x00,0x60,0x12] <- dunno, but usual reply is "[0x00,0x60,0x13,0x01,0x00]"
     [0x00,0x60,0x02] <- dunno, and seems to be amongst the last commands send by M-Crew on shutdown.
 
-...trying these commands with a [0x03] prefix fails.  My guess is that these commands communicate directly with the PCLK device rather than being passed through to the hifi device.
+...trying these commands with a [0x03] prefix fails.  My guess is that these commands communicate directly with the PCLK device rather than being passed through to the hifi device.  I also note that fiddling with the "00 60 ??" commands can leave the device unresponsive until the PCLK is replugged.
 
 ## Outbound (host -> device) messages
 
