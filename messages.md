@@ -4,7 +4,7 @@ As they're discovered, simple commands are being added to the [command list](htt
 
 ## Discovery/understanding
 
-It's not yet clear to me if there's necessarily any connection between reads from and writes to the device.  It seems that many outbound commands return one of a set of 'status' messages rather than explicit acknowledgement.  Also I haven't actually yet tried to get the device to do anything but turn on and off, so this is all subject to change I guess...
+It's not yet clear to me if there's necessarily always a connection between reads from and writes to the device.  It seems that many outbound commands return one of a set of 'status' messages rather than explicit acknowledgement.  Also I haven't actually yet tried to get the device to do anything but turn on and off, so this is all subject to change I guess...
 
 Also it now seems 100% clear that not all the data uses whole bytes. I hope not everything will need to be replaced with binary readouts since we can see, e.g. obvious decimal time values occupying whole bytes.
 
