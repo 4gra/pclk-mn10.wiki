@@ -15,10 +15,10 @@ All messages in _and_ out seem to start with a length (OUT lengths 4-6, IN lengt
 ...apart from three 3-byte outliers with no length prefix, which I captured and one of which I am using:
 
     [0x00,0x60,0x00] <- this is the 'on' sequence
-    [0x00,0x60,0x12] <- dunno
-    [0x00,0x60,0x02] <- dunno
+    [0x00,0x60,0x12] <- dunno, but usual reply is "[0x00,0x60,0x13,0x01,0x00]"
+    [0x00,0x60,0x02] <- dunno, and seems to be amongst the last commands send by M-Crew on shutdown.
 
-...perhaps some were captured erroneously, but 'on' _does not work_ with a [0x03] prefix, so...
+...trying these commands with a [0x03] prefix fails.  My guess is that these commands communicate directly with the PCLK device rather than being passed through to the hifi device.
 
 ## Outbound (host -> device) messages
 
