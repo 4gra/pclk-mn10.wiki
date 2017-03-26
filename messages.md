@@ -18,7 +18,7 @@ All messages in _and_ out seem to start with a length (OUT lengths 4-6, IN lengt
     [0x00,0x60,0x12] <- dunno, but usual reply is "[0x00,0x60,0x13,0x01,0x00]"
     [0x00,0x60,0x02] <- dunno, and seems to be amongst the last commands send by M-Crew on shutdown.
 
-...trying these commands with a [0x03] prefix fails.  My guess is that these commands communicate directly with the PCLK device rather than being passed through to the hifi device.  I also note that fiddling with the "00 60 ??" commands can leave the device unresponsive until the PCLK is replugged.
+...trying these commands with a [0x03] prefix fails.  My guess is that these commands - in fact possibly the first three bytes of every command - communicate directly with the PCLK device rather than being passed through to the hifi device.  (I also note that fiddling with the "00 60 ??" commands can leave the device unresponsive until the PCLK is replugged).
 
 ## Outbound (host -> device) messages
 
@@ -28,8 +28,16 @@ Despite my initial "fear" that there were compound commands incorporating multip
       power off (standby): 04 00 60 c0 2f
        set source to 'CD': 07 00 60 c0 50 02 ff 00
        set source to 'MD': 07 00 60 c0 50 04 ff 00
-     set source to 'TAPE': 07 00 60 c0 50 05 ff 00
-    set source to 'TUNER': 07 00 60 c0 50 00 ff 00
+                  play CD: 04 00 60 90 00
+
+Structure (excluding the three-byte signals which I assume to be interpreted by the PCLK):
+
+    byte 1: length in bytes (excluding this one!)
+    byte 2: always zeros
+    byte 3: address / system type (where "60" seems to be the Hifi device).
+    -- my theory is that bytes 1-3 are interpreted by the PCLK device, and the remainder by the attached Hifi.
+    byte 4: subsystem (c0: amp, c1: tuner, 90: CD, b0: MD, ...)
+    byte 5+: command/payload (noting commonalities in commands between e.g. CD & MD)
 
 I assume the source codes to be device-specific but also largely the same between devices given that there appears to be (a) some commonality between serial commands and IR remote control commands and (b) a high degree of commonality between the IR remote commands in various models of hifi device.
 
@@ -39,6 +47,7 @@ I'm not even sure yet how to categorise the return messages but let's have a pla
 
  - It looks as if the messages of length 4, 0x0d, 0x14 are returned in some sort of loose rotation and are to some variable extent queued for the next read.
  - It looks as if the messages of length 5 and 0x0e are returned during and after a change (in one case volume) has been made.
+ - Often messages of length 5 are returned in response to erroneous commands by me
 
 ### Length 4
 
