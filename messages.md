@@ -121,9 +121,9 @@ returned from a periodic read, usually followed by a "0x14"-length message.
 
 #### Type 2: "0xc9" aka 'not time'
 
-    < 0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30
-    < 0d 00 18 c9 e0 00 00 00 20 20 20 20 20 20
-    # ll zz 1? 
+    < 0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30 # radio preset?
+    < 0d 00 18 c9 e0 00 00 00 20 20 20 20 20 20 # all spaces :|
+    < 0d 00 18 ca 63 01 ff ff ff ff 17 01 37 00 # cd tracks perhaps?
 
 Some of these are identifiably radio presets:
 
@@ -147,7 +147,16 @@ These are the only two forms I've seen of this message regardless of device stat
 Returned frequently in response to state changes in bundles with 0x05, 0x16 and 0x0e.  These seem to hold the most 'state'.
 
     < 05 00 18 c8 c7 10 
+
+    # seems to match the input, "OPTICAL IN", not sure of the significance of the digit (32=2)
     < 12 00 18 c8 e0 4f 50 54 49 43 41 4c 20 49 4e 32 00 00 00
+    # other clear input mode examples:
+    <  12 00 18 c8 e0 41 4e 41 4c 4f 47 20 49 4e 00 31 34 00 00
+    #                  A  N  A  L  O  G     I  N     1  4      
+    <  12 00 18 c8 e0 54 55 4e 45 52 00 00 00 00 00 31 34 00 00
+    #                  T  U  N  E  R                 1  4      
+
+    # this one is clearly a display update: "VOLUME   2"
     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 20 32 00 00 00 00
     < 0e 00 18 03 e0 00 01 08 00 ff f0 ff ff ff ff
     < 0e 00 18 03 e0 00 01 08 00 ff ff ff ff ff ff
