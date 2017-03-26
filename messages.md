@@ -127,11 +127,11 @@ returned from a periodic read, usually followed by a "0x14"-length message.
 
 Some of these are identifiably radio presets:
 
-    <  0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30
-    <                        1     9  9  .  5  0
-    <  0d 00 18 c9 e0 00 20 37 20 38 37 2e 35 30
-    <                        7     8  7  .  5  0
-    #  ll zz 1? ?? ?? zz preset [frequency MHz ]
+    < 0d 00 18 c9 e0 00 20 31 20 39 39 2e 35 30
+    <                       1     9  9  .  5  0
+    < 0d 00 18 c9 e0 00 20 37 20 38 37 2e 35 30
+    <                       7     8  7  .  5  0
+    # ll zz 1? ?? ?? zz preset [frequency MHz ]
 
 ### Length 0x0e / 14
 
@@ -174,34 +174,27 @@ Returned frequently in response to state changes in bundles with 0x05, 0x16 and 
 
 Returned once per second following a timestamp response.  They seem quite repetitive but also seem to contain some incrementing value.
 
-    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
-    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
-    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
-    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
     [...]
-
-also seen in libusb responses:
-
-    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 00 32 38 ff
-    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 02 32 38 ff
-    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 00 32 38 ff
-    14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 02 32 38 ff
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 00 32 38 ff
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 02 32 38 ff
     [...]
 
 They look like more time/display updates, be it playback or totals:
 
-    <  17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 32 00 35 39 00 03 00
-    <                  1     7                             2     5  9         
-    <  17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 33 00 30 30 00 03 00
-    <                  1     7                             3     0  0         
-    <  17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 33 00 30 31 00 03 00
-    <                  1     7                             3     0  1         
+    < 17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 32 00 35 39 00 03 00
+    <                 1     7                             2     5  9         
+    < 17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 33 00 30 30 00 03 00
+    <                 1     7                             3     0  0         
+    < 17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 33 00 30 31 00 03 00
+    <                 1     7                             3     0  1         
     [...]
 
-    <  14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
-    <                                                2  1     4  2   
-    <  14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
-    <                                                2  1     4  2   
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
+    <                                               2  1     4  2   
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
+    <                                               2  1     4  2   
 
 Not certain what the alternating 00 / 01 (or 00 / 02) is - virtual "colons" perhaps.
 
