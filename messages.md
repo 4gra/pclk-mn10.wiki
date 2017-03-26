@@ -165,9 +165,10 @@ Returned frequently in response to state changes in bundles with 0x05, 0x16 and 
     #  assume these to be 'second pages'.
 
     < 12 01 10 01 ff 00 00 40 4c 05 34 00 00 01 01 02
-    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+
     < 12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
-    < 12 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 35
+    # .. .. .. ..  j  D  H  C  -  M  D  5  9  5 .. ..  # hey that's my hifi!
+
 
 ### Length 0x14 / 20  
 
