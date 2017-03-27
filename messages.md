@@ -172,16 +172,9 @@ Returned frequently in response to state changes in bundles with 0x05, 0x16 and 
 
 ### Length 0x14 / 20  
 
-Returned once per second following a timestamp response.  They seem quite repetitive but also seem to contain some incrementing value.
+Returned once per second following a timestamp response.
 
-    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
-    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
-    [...]
-    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 00 32 38 ff
-    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 31 38 02 32 38 ff
-    [...]
-
-They look like more time/display updates, be it playback or totals:
+length 17, message "98" look like more time/display updates, be it playback or totals:
 
     < 17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 32 00 35 39 00 03 00
     <                 1     7                             2     5  9         
@@ -191,12 +184,21 @@ They look like more time/display updates, be it playback or totals:
     <                 1     7                             3     0  1         
     [...]
 
+length 14 are clock times.
+
     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
     <                                               2  1     4  2   
     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 01 34 32 ff
     <                                               2  1     4  2   
+    [...and at one minute past midnight...]
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 01 00 30 00 00 31 ff
+    # .. .. .. .. .. ..                         .. ..  0 .. ..  1 ..
+    < 0d 00 18 ca 63 01 ff ff ff ff 00 01 01 01
+    # .. .. .. ..  c .. .. .. .. .. .. .. .. ..
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 01 00 30 02 00 31 ff
+    # .. .. .. .. .. ..                         .. ..  0 .. ..  1 ..
 
-Not certain what the alternating 00 / 01 (or 00 / 02) is - virtual "colons" perhaps.
+Not certain what the alternating 00 / 01 (or 00 / 02) is - virtual "colons" perhaps.  The choice of 1 or 2 as nonzero value is also uncertain, and seems to change regularly.
 
 ### Length 0x16 / 22
 
