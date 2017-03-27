@@ -60,11 +60,34 @@ Here's a display update!  We see lots of these, including "Hello" on start, etc.
 
      < 0e 00 18 03 e0 00 01 05 00 ff f0 ff ff ff ff
 
-Not sure what this line represents at all. The interesting bytea for the purpose of decoding its purpose are bytes four and five, "03 e0", as far as my scheme goes.
+### still not sure about 03 e0
+
+Not sure what this line represents at all. The interesting bytes for the purpose of decoding its purpose are bytes four and five, "03 e0", as far as my scheme goes.  Checking through my captures here's all the variants I've seen, in increasing order of popularity:
+
+     < 0e 00 18 03 e0 00 01 02 00 ff 02 ff ff ff ff
+     < 0e 00 18 03 e0 00 01 08 00 ff ff ff ff ff ff
+     < 0e 00 18 03 e0 00 00 ff 00 ff f0 00 00 00 c0
+     < 0e 00 18 03 e0 00 01 05 00 ff ff ff ff ff ff
+     < 0e 00 18 03 e0 00 01 0b 00 ff f0 ff ff ff ff
+     < 0e 00 18 03 e0 00 01 00 00 ff f0 ff ff ff ff
+     < 0e 00 18 03 e0 00 01 05 00 ff f0 ff ff ff ff
+     < 0e 00 18 03 e0 00 01 00 00 ff 00 ff ff ff ff
+     < 0e 00 18 03 e0 00 00 ff 00 ff ff 00 00 00 c0
+     < 0e 00 18 03 e0 00 01 02 00 ff f0 ff ff ff ff
+     < 0e 00 18 03 e0 00 01 0b 00 ff ff ff ff ff ff
+     < 0e 00 18 03 e0 00 01 00 00 ff ff ff ff ff ff
+     < 0e 00 18 03 e0 00 01 02 00 ff ff ff ff ff ff
+     < 0e 00 18 03 e0 00 01 04 00 ff 04 ff ff ff ff
+     < 0e 00 18 03 e0 00 01 04 00 ff f0 ff ff ff ff
+     < 0e 00 18 03 e0 00 01 04 00 ff ff ff ff ff ff
+
+Context would probably help unpick these...
+
+### Timestamps from the buffer
 
      < 0d 00 18 ca 63 01 ff ff ff ff 14 26 35 01
 
-A decimal-encoded timestamp.
+It's a decimal-encoded timestamp with a few unknown bytes.
 
     0d: length
     00: more zeros
@@ -76,7 +99,7 @@ A decimal-encoded timestamp.
     14: clock: decimal 20 (hour)
     26: clock: decimal 38 (minute)
     35: clock: decimal 53 (seconds, never displayed!)
-    01: ? varies.
+    01: ? varies ?
 
 Followed by an ASCII-encoded version of the time!
 
@@ -97,4 +120,4 @@ And another...
 
      < 0e 00 18 03 e0 00 01 05 00 ff ff ff ff ff ff
 
-Finally another of the unknown "03 e0" updates. 
+And another of the unknown "03 e0" updates, and reads ended.
