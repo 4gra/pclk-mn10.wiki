@@ -49,6 +49,27 @@ I'm not even sure yet how to categorise the return messages but let's have a pla
  - It looks as if the messages of length 5 and 0x0e are returned during and after a change (in one case volume) has been made.
  - Often messages of length 5 are returned in response to erroneous commands by me
 
+There are probably only a few 'types' of message as an analysis of nearly an hour's logging shows, assuming a similar hierarchical approach to inbound messages exists:
+
+    count | bytes 2-4
+    ------+-------------
+        2 | 00 10 cf
+        4 | 00 10 c0
+        4 | 00 12 cf
+        4 | 00 12 c0
+       22 | 00 12 c2
+       52 | 00 18 90
+       59 | 00 18 a4
+       61 | 00 18 cf
+       62 | 00 18 cb
+      100 | 00 18 b0
+      121 | 00 18 03
+      286 | 00 18 c8
+      298 | 00 18 c9
+      458 | 00 10 98
+     2393 | 00 12 b8
+     3180 | 00 18 ca
+
 ### Length 4
 
 Seen occasionally from libusb use in response to on/off/nop commands, e.g.
