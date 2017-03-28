@@ -2,6 +2,8 @@ Here's an excerpt of sending a volume change along with my notes.  In case it's 
 
 ### 0. The "set volume" command
 
+    >> 05 00 60 c0 c8 38
+
 Unpacked to binary for full microscopic detail.
 
     05 - length
@@ -13,7 +15,7 @@ Unpacked to binary for full microscopic detail.
 
 [Side note, am I perhaps representing these numbers wrong?  Are lots of these values meant to be shifted?  I should probably check to see if some bytes ever differ from multiples of eight.  What would that mean, anyway?]
 
-### "0.5" Delay
+### 0½. Delay
 
 Note that a 'read' performed instantaneously after this write will return nothing; I haven't calculated the delay required to do the read but it's probably less than 500ms.
 
@@ -113,12 +115,13 @@ I don't have the clock displayed on screen but, if I did, I presume this is what
      < 0d 00 18 ca 63 01 ff ff ff ff 14 26 36 01
      < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 01 32 30 00 33 38 ff
 
-### 6, 7: Another pair of time updates from the buffer...
+### 6. and...
+### 7. Another pair of time updates from the buffer...
 
      < 0d 00 18 ca 63 01 ff ff ff ff 14 26 37 01
      < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 01 32 30 01 33 38 ff
 
-### 8: Final insult...
+### 8. Final insult...
 
      < 0e 00 18 03 e0 00 01 05 00 ff ff ff ff ff ff
 
