@@ -128,6 +128,24 @@ These match the outgoing volume commands, e.g.:
 
 sets the volume to "3".
 
+### Length 9
+
+In response to MD queries:
+
+    >> 06 00 60 b0 54 00 01
+    <  09 00 12 b8 54 00 01 00 01 17
+
+Contain MD time remaining and possibly some other status:
+
+    byte 1: (standard) length in bytes
+    byte 2: (standard) always zeros
+    byte 3: 12 (standard) reply address
+    byte 4: b8 (standard) MD subsystem reply
+    byte 5: 54 (command ID)
+    byte 6-8: unknown 
+    byte 9: minutes remaining
+    byte 10: seconds remaining
+
 ### Length 13 (0x0d)
 
 These seem to be time/status messages, I've seen only two types:
