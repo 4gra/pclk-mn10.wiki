@@ -54,15 +54,16 @@ However changing any other bit in the final two bytes results in the error statu
 
 Changing the MD changes the output of this command.
 
-    # A: 24 tracks, 68.25 duration, Sony "Premium"
+    # A: 24 tracks, 68.25 duration (Sony "Premium")
     < 09 00 12 b8 54 00 01 00 06 0d
-    # B: 14 tracks, 39.54 duration, Panasonic "MD74"
+    # B: 14 tracks, 39.54 duration (Panasonic "MD74")
     < 09 00 12 b8 54 00 01 00 23 04
-    # C: 14 tracks, 51.32 duration, Sony "Premium"
-    #  (exact same MD type as 'A', different disc though)
+    # B: 15 tracks, 40.00 duration
+    < 09 00 12 b8 54 00 01 00 22 3a
+    # C: 14 tracks, 51.32 duration (Sony "Premium"; same type as A)
     < 09 00 12 b8 54 00 01 00 17 0b
-    # D: 16 tracks, 73.15, Sony "MD2000".
+    # D: 16 tracks, 73.15 duration (Sony "MD2000")
     < 09 00 12 b8 54 00 01 00 01 17
 
-I've checked - the write-protect status does _not_ affect this output, nor does it matter whether or not the disc is playing.
+I've checked - the write-protect status does _not_ affect this output, nor does it matter whether or not the disc is playing, or whether there are unwritten TOC changes.
 
