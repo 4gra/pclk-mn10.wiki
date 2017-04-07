@@ -65,5 +65,8 @@ Changing the MD changes the output of this command.
     # D: 16 tracks, 73.15 duration (Sony "MD2000")
     < 09 00 12 b8 54 00 01 00 01 17
 
+Some of the output is decipherable: the last two bytes are simply the recordable time remaining on the MD: 0x22 0x3a is 34 58, as displayed at record-pause as "-34:58".
+
 I've checked - the write-protect status does _not_ affect this output, nor does it matter whether or not the disc is playing, nor whether there are unwritten TOC changes.
 
+Three bytes remaining to decipher.
