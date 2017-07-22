@@ -19,6 +19,7 @@ This is being tested with:
    * lots of message decoding left to do, bot to and from the device.
    * top goals: read and set input source and volume level.
    * later goals: read MiniDisc and CD-Text; maintain device state; generate events from changes.
+ * <s>find the remote control</s> [found it!](https://gist.github.com/4gra/5e738300f8b5aee9ccbf1aba52b987de)
  * ...
  * profit? (lawyers: I'm joking)
 
