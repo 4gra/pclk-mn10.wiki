@@ -185,15 +185,18 @@ These are the only two forms I've seen of this message regardless of device stat
 
 Returned frequently in response to state changes in bundles with 0x05, 0x16 and 0x0e.  These seem to hold the most 'state'.
 
-    < 05 00 18 c8 c7 10 
+    <  05 00 18 c8 c7 10 
+    # Matches the selected input, "OPTICAL IN"; the digit (32=2) is the current volume (as a string)
+    <  12 00 18 c8 e0 4f 50 54 49 43 41 4c 20 49 4e 32 00 00 00
+    #                  O  P  T  I  C  A  L     I  N  2
 
-    # seems to match the input, "OPTICAL IN", not sure of the significance of the digit (32=2)
-    < 12 00 18 c8 e0 4f 50 54 49 43 41 4c 20 49 4e 32 00 00 00
-    # other clear input mode examples:
+    # other clear input mode examples (with volumes):
     <  12 00 18 c8 e0 41 4e 41 4c 4f 47 20 49 4e 00 31 34 00 00
     #                  A  N  A  L  O  G     I  N     1  4      
     <  12 00 18 c8 e0 54 55 4e 45 52 00 00 00 00 00 31 34 00 00
     #                  T  U  N  E  R                 1  4      
+    < 1 2 00 18 c8 e0 54 41 50 45 00 00 00 00 00 00 37 00 00 00
+    #                  T  A  P  E                    7 
 
     # this one is clearly a display update: "VOLUME   2"
     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 20 32 00 00 00 00
@@ -268,6 +271,21 @@ Returned on insertion of a new CD; contains CD-text amongst other data
 
     < 1c 00 10 98 e8 00 01 00 80 00 09 01 01 46 6c 79 00 00 00 00 00 00 00 00 00 00 00 00 00
     # ll zz 1?                                F  l  y
+
+It's also returned in a 0x10, 0x98 block of info on hifi startup, along with CD length and track count (not sure what '1' is):
+
+    < 09 00 10 98 da 01 00 00 00 00
+    < 09 00 10 98 da 02 00 00 00 00
+    < 06 00 10 98 52 00 01
+    < 0f 00 10 98 71 00 01 01 01 18 00 4f 3b 17 30 20
+
+    < 1c 00 10 98 e8 00 01 00 00 00 09 01 01 46 69 72 73 74 20 69 6e 20 61 20 6c 69 66 65 74
+    #                                         F  i  r  s  t     i  n     a     l  i  f  e  t
+
+    < 17 00 10 98 e0 31 00 32 34 00 00 00 00 00 00 20 37 39 00 35 39 00 03 00
+    #                 1     2  4                       7  9     5  9       
+    < 0c 00 10 98 c0 01 01 01 60 20 80 00 00
+    < 0e 00 10 98 70 00 01 ff ff 10 00 20 08 00 00
 
 #### Longer ...
 
