@@ -57,6 +57,7 @@ Looks like they made a PCLK-MN10a and a PCLK-MN20 using supersets of the MN10's 
 
 
 ## References
+ - http://www.minidisc.org/part_Sony_PCLK-MN10+MN10A.html -- the entirety of minidisc.org is an incredible resource for this sort of thing
  - http://web.archive.org/web/20151127003611/http://benoit.papillault.free.fr/usbsnoop/
  - https://github.com/walac/pyusb/blob/master/docs/tutorial.rst#id8
  - https://learn.adafruit.com/hacking-the-kinect/command-number-1-and-2-led-blinky
@@ -65,4 +66,6 @@ Looks like they made a PCLK-MN10a and a PCLK-MN20 using supersets of the MN10's 
 ## Surely not alone...
 
 I find it hard to believe nobody's been here before me. If I'm really lucky the PCLK-MN10 simply passes data through to the underlying device using a variant of one of their existing protocols which others have investigated in detail before, e.g. S-Link described by http://www.brian-patti.com/s-link/CAVuser.htm http://www.edcheung.com/automa/sircs.htm and http://www.armory.com/~spcecdt/remote/control-S.html, but there's lots more reading to be done...
+
+Update: Someone did get there (10+ years) before me -- and even published the source! 'ripnetuk' produced a Windows utility to replace M-Crew, but the sources seem to be lost.  The research continues.... (https://web.archive.org/web/20031009144912/http://www.ripnet.co.uk:80/freeware/RipMDSPC3/readme004.htm)
 
