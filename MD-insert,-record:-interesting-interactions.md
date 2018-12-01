@@ -70,3 +70,30 @@ Some of the output is decipherable: the last two bytes are simply the recordable
 I've checked - the write-protect status does _not_ affect this output, nor does it matter whether or not the disc is playing, nor whether there are unwritten TOC changes.
 
 Three bytes remaining to decipher.
+
+## Initiating recording on a blank MD:
+
+You get loads of data back if you hit 'record' via PC-Link.  Some familiar, some new:
+
+    # Initiate recording...
+    >> 04 00 60 b0 07
+    # some sort of periodic status
+     < 0c 00 12 b8 c0 01 01 01 00 d0 30 10 00
+    # standard command acknowlegement
+     < 04 00 12 b8 07
+    # a bunch of status and display updates
+     < 11 00 12 b8 70 00 01 01 00 16 01 00 00 13 00 08 02 00
+     < 19 00 12 b8 e8 00 01 01 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+     < 0c 00 12 b8 c0 01 01 01 00 d0 30 10 00
+
+    # Hit 'stop'
+    >> 04 00 60 b0 01
+    # got some "before" status back, similar to the above 
+     < 11 00 12 b8 70 00 01 00 00 10 01 00 00 13 00 08 02 00
+     < 0c 00 12 b8 c0 01 01 01 00 10 30 00 00
+    # then the acknowledgement
+     < 04 00 12 b8 01
+     < 11 00 12 b8 70 00 01 00 00 10 00 00 00 13 00 08 02 00
+     < 19 00 12 b8 e8 00 01 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    # and another c0 with a third set of flags 
+     < 0c 00 12 b8 c0 01 01 01 00 20 30 00 00
