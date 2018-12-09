@@ -1,9 +1,9 @@
 # Hardware
 
 This is being tested with:
- - Mac & Linux hosts (should be fine on anything that will take libusb)
+ - MacOS X (10.10+), Linux (4.x/arm64) & Windows 10 (2018+)
  - PCLK-MN10 (should be at least partly compatible with PCLK-MN10a and PCLK-MN20 but I have no way of knowing)
- - DHC-MD595 (should be compatible with anything that the above plug into but, again, I have no way of knowing)
+ - DHC-MD595 (but should be compatible with any MDS-xxxx with a 6-pin DIN but, again, I have no way of knowing)
 
 # My stupid plan:
 
@@ -16,7 +16,7 @@ This is being tested with:
  * some fiddling with pyUSB (because why not)
    * success! we have limited device control and, I think, all we need at the USB layer.
  * mapping functions, etc.
-   * lots of message decoding left to do, bot to and from the device.
+   * lots of message decoding left to do, both to and from the device.
    * top goals: read and set input source and volume level.
    * later goals: read MiniDisc and CD-Text; maintain device state; generate events from changes.
  * <s>find the remote control</s> [found it!](https://gist.github.com/4gra/5e738300f8b5aee9ccbf1aba52b987de)
@@ -25,7 +25,7 @@ This is being tested with:
 
 There is bound to be a more intelligent way to do most of this stuff but I'm just stumbling around for fun.
 
-# PyUSB 
+# PyUSB
 
 See [[USB Basics]].  It turned out to be all done for me.
 
@@ -65,7 +65,6 @@ Looks like they made a PCLK-MN10a and a PCLK-MN20 using supersets of the MN10's 
 
 ## Surely not alone...
 
-I find it hard to believe nobody's been here before me. If I'm really lucky the PCLK-MN10 simply passes data through to the underlying device using a variant of one of their existing protocols which others have investigated in detail before, e.g. S-Link described by http://www.brian-patti.com/s-link/CAVuser.htm http://www.edcheung.com/automa/sircs.htm and http://www.armory.com/~spcecdt/remote/control-S.html, but there's lots more reading to be done...
+~~I find it hard to believe nobody's been here before me.~~ If I'm really lucky the PCLK-MN10 simply passes data through to the underlying device using a variant of one of their existing protocols which others have investigated in detail before, e.g. S-Link described by http://www.brian-patti.com/s-link/CAVuser.htm http://www.edcheung.com/automa/sircs.htm and http://www.armory.com/~spcecdt/remote/control-S.html, but there's lots more reading to be done...
 
-Update: Someone did get there (10+ years) before me -- and even published the source! 'ripnetuk' produced a Windows utility to replace M-Crew, but the sources seem to be lost.  The research continues.... (https://web.archive.org/web/20031009144912/http://www.ripnet.co.uk:80/freeware/RipMDSPC3/readme004.htm)
-
+Update: Someone did get there (10+ years) before me -- and even published the source! 'ripnetuk' produced a Windows utility to replace M-Crew (https://web.archive.org/web/20031009144912/http://www.ripnet.co.uk:80/freeware/RipMDSPC3/readme004.htm) and has very kindly furnished me with a much better understanding of the command protocols and all the sources I need to complete the MiniDisc command set (Now, to read it...).
