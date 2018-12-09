@@ -233,7 +233,7 @@ Returned frequently in response to state changes in bundles with 0x05, 0x16 and 
 
 Returned once per second following a timestamp response.
 
-length 17, message "98" look like more time/display updates, be it playback or totals:
+length 0x17, message 0xe0 look like more time/display updates, be it playback or totals - from 0x98, the minidisc unit:
 
     < 17 00 10 98 e0 31 00 37 00 00 00 00 00 00 00 20 20 32 00 35 39 00 03 00
     <                 1     7                             2     5  9         
@@ -243,7 +243,7 @@ length 17, message "98" look like more time/display updates, be it playback or t
     <                 1     7                             3     0  1         
     [...]
 
-length 14 are clock times.
+length 0x14, message 0xe2 are clock times (from 0xca, probably the amp)
 
     < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 06 32 31 00 34 32 ff
     <                                               2  1     4  2   
