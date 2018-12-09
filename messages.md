@@ -334,3 +334,22 @@ These all have 0xc8 and so seem clear that they're a sort of state 'dump' in res
       .. .. .. .. .. ..                         .. ..  0 ..  2  6 ..
 
 I'm really suspicious that some of these are continuations of data sent in previous replies above, but I can't tell.  Neither of 0x03, 0xca correspond to outgoing commands of course.
+
+Here's an obvious continuation:
+
+    > 04 00 60 b0 02
+    < 04 00 12 b8 02
+    < 11 00 12 b8 70 00 01 01 fc 12 00 00 00 13 00 00 02 00
+    < 19 00 12 b8 e8 00 01 01 00 01 54 68 65 20 57 68 65 65 6c 73 20 6f 6e 20 74 68
+      .. .. .. .. .. .. .. .. .. ..  T  h  e     W  h  e  e  l  s     o  n     t  h
+    < 09 00 18 b0 e8 00 01 01 00 02
+      .. .. .. .. .. .. .. .. .. ..
+    < 14 00 12 b8 e0 31 00 31 00 00 00 00 00 00 00 00 00 00 00 a0 00
+    < 0c 00 12 b8 c0 00 01 01 00 d0 30 00 00
+    < 0a 00 12 b8 50 00 01 01 00 01 34
+    < 11 00 12 b8 70 00 01 01 fc 12 00 02 00 13 00 00 02 00
+    < 19 00 12 b8 e8 00 01 01 00 02 65 20 42 75 73 00 00 00 00 00 00 00 00 00 00 00
+      .. .. .. .. .. .. .. .. .. ..  e     B  u  s .. .. .. .. .. .. .. .. .. .. ..
+    < 0c 00 12 b8 c0 00 01 01 00 d0 32 00 00
+
+Three `e8` messages are sent; they're bolded.  I can't yet see why there are three, though.
