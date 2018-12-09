@@ -61,6 +61,7 @@ Looks like they made a PCLK-MN10a and a PCLK-MN20 using supersets of the MN10's 
  - http://web.archive.org/web/20151127003611/http://benoit.papillault.free.fr/usbsnoop/
  - https://github.com/walac/pyusb/blob/master/docs/tutorial.rst#id8
  - https://learn.adafruit.com/hacking-the-kinect/command-number-1-and-2-led-blinky
+ - http://www.hifi-remote.com/sony/Sony_dsp.htm - OK, looks like these protocols are basically all the same... Control-I is Control-A1 is S-Link is PC-Link(!).  There are loads of codes here, which I will integrate at some point.
 
 
 ## Surely not alone...
