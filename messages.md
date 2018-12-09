@@ -352,4 +352,4 @@ Here's an obvious continuation:
       .. .. .. .. .. .. .. .. .. ..  e     B  u  s .. .. .. .. .. .. .. .. .. .. ..
     < 0c 00 12 b8 c0 00 01 01 00 d0 32 00 00
 
-Three `e8` messages are sent; they're bolded.  I can't yet see why there are three, though.
+Two `12 e8` messages are sent; also there's a `18 e8` but I can't tell if there's any connection.
