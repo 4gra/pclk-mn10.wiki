@@ -313,24 +313,24 @@ Lots of longer responses which almost certainly include such data as CD- and MD-
 
 Making a volume change request, I get a bunch of state outputs:
 
-  >> 04 00 60 c0 c8 30
-  TX|.. ..  ` .. ..  0
-   < 05 00 18 c8 c7 30
-  TX|.. .. .. .. ..  0
-   < 12 00 18 c8 e0 4f 50 54 49 43 41 4c 20 49 4e 36 00 00 00
-  TX|.. .. .. .. ..  O  P  T  I  C  A  L     I  N  6 .. .. ..
-   < 08 00 18 c8 70 08 fe 01 00
-  TX|.. .. .. ..  p .. .. .. ..
-   < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 20 36 00 00 00 00
-  TX|.. .. .. .. .. .. .. .. ..  V  O  L  U  M  E           6 .. .. .. ..
+    >> 04 00 60 c0 c8 30
+       .. ..  ` .. ..  0
+     < 05 00 18 c8 c7 30
+       .. .. .. .. ..  0
+     < 12 00 18 c8 e0 4f 50 54 49 43 41 4c 20 49 4e 36 00 00 00
+       .. .. .. .. ..  O  P  T  I  C  A  L     I  N  6 .. .. ..
+     < 08 00 18 c8 70 08 fe 01 00
+       .. .. .. ..  p .. .. .. ..
+     < 16 00 18 c8 c1 00 05 00 02 56 4f 4c 55 4d 45 20 20 20 36 00 00 00 00
+       .. .. .. .. .. .. .. .. ..  V  O  L  U  M  E           6 .. .. .. ..
 
 These all have 0xc8 and so seem clear that they're a sort of state 'dump' in response to the volume change command... this doesn't help interpret the specific meanings of '0xe0, 0x70, 0xc1' but the contents are partially revealed by their ASCII codes.
 
-   < 0e 00 18 03 e0 00 01 08 00 ff f0 ff ff ff ff
-  TX|.. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
-   < 0d 00 18 ca 63 01 ff ff ff ff 00 1a 0a 00
-  TX|.. .. .. ..  c .. .. .. .. .. .. .. .. ..
-   < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 00 30 00 32 36 ff
-  TX|.. .. .. .. .. ..                         .. ..  0 ..  2  6 ..
+    < 0e 00 18 03 e0 00 01 08 00 ff f0 ff ff ff ff
+      .. .. .. .. .. .. .. .. .. .. .. .. .. .. ..
+    < 0d 00 18 ca 63 01 ff ff ff ff 00 1a 0a 00
+      .. .. .. ..  c .. .. .. .. .. .. .. .. ..
+    < 14 00 18 ca e2 01 20 20 20 20 20 20 20 20 00 00 30 00 32 36 ff
+      .. .. .. .. .. ..                         .. ..  0 ..  2  6 ..
 
 I'm really suspicious that some of these are continuations of data sent in previous replies above, but I can't tell.  Neither of 0x03, 0xca correspond to outgoing commands of course.
