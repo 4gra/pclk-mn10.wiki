@@ -1,3 +1,5 @@
+minidisc.org took a snapshot of the "full" [list of compatible hardware](https://www.minidisc.org/sony_pclk_compatability_chart.htm).
+
 I finally got a chance to test the PCLK-MN10 with a MiniDisc device, and things look good: a little investigation has shown the MDS-JE470 to be compatible.  However this requires my tools to be a little more sophisticated and remember some details of the hardware it's talking to.
 
 ## Hello
