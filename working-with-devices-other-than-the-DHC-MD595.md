@@ -1,4 +1,4 @@
-minidisc.org took a snapshot of the "full" [list of compatible hardware](https://www.minidisc.org/sony_pclk_compatability_chart.htm).
+minidisc.org took a snapshot of the "full" [list of compatible hardware](https://www.minidisc.org/sony_pclk_compatability_chart.htm).  This also hints at the idea that PCLK-PX3 is a direct serial equivalent of the PCLK-MNxx models (but unless someone has the hardware and adapts this code to talk to the serial bus, we'll never know).
 
 I finally got a chance to test the PCLK-MN10 with a MiniDisc device, and things look good: a little investigation has shown the MDS-JE470 to be compatible.  However this requires my tools to be a little more sophisticated and remember some details of the hardware it's talking to.
 
