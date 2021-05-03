@@ -12,7 +12,8 @@ There are two types of error response: `0e` and `0f`.  These seem to correspond 
 
 It seems clear that not all the data uses whole bytes (device volume seems to occupy 5 bits, and I'm suspicious that subsystem addresses are 4 bit).  I hope not everything will need to be replaced with binary readouts since we can see, e.g. obvious decimal time values occupying whole bytes.
 
-I have no idea why certain values are so odd.  Why `0x60` and `0x12` for device addresses?  I'd be suspicious I was reading the bits backwards, if it weren't for the volume increments and ASCII values.
+I have no idea why certain values are so odd.  Why `0x60` and `0x12` for device addresses?  I'd be suspicious I was reading the bits backwards, if it weren't for the volume increments and ASCII values.  It transpires that neither the PCLK nor the MD595 seem to care what is sent in that byte, nor does is seem to affect the reply (in some / all cases?) - this is just what M-Crew chooses to send. 
+
 
 ## Common information
 
