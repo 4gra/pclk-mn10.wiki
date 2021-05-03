@@ -114,8 +114,8 @@ Seen occasionally from libusb use in response to on/off/nop commands, e.g.
 
 There's definitely some state but by and large these seem to correspond to outbound commands.  The command byte is usually the same, note the increment of the subsystem ID (which makes me wonder if this should be interpreted as 5 bits rather than 4).
 
-  >> 04 00 60 b0 e0
-   < 14 00 12 b8 e0 31 00 33 38 00 00 00 31 33 38 00 32 32 00 a3 00
+    >> 04 00 60 b0 e0
+     < 14 00 12 b8 e0 31 00 33 38 00 00 00 31 33 38 00 32 32 00 a3 00
 
 ### Length 5
 
