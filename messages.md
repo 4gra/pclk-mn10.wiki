@@ -55,10 +55,10 @@ Inbound messages look to be similar in structure.  "Solicited" command replies a
 
     byte 1: length in bytes (excluding this one!)
     byte 2: always zeros
-    byte 3: address / something else? (I see "10", "12" and "18", and I can't see why).
-    byte 4: some variant on the subsystem ID - I haven't figured this out yet
-    byte 5: command confirmation or error flag
-    byte 6+: etc.
+    byte 3: address / something else? (I see "10", "12" and "18", meaning of this is unclear, see below...)
+    byte 4: subsystem ID + 0x08?  Not 100% sure
+    byte 5: command ID, reply ID, or error flag
+    byte 6+: payload.
 
  - It looks as if the messages of length 4, 0x0d, 0x14 are returned in some sort of loose rotation and are to some variable extent queued for the next read.
  - It looks as if the messages of length 5 and 0x0e are returned during and after a change (in one case volume) has been made.
@@ -79,10 +79,10 @@ There are probably only a few 'types' of message as an analysis of nearly an hou
        62 | 00 18 cb
       100 | 00 18 b0
       121 | 00 18 03
-      286 | 00 18 c8
-      298 | 00 18 c9
-      458 | 00 10 98
-     2393 | 00 12 b8
+      286 | 00 18 c8 - replies to hifi device commands
+      298 | 00 18 c9 - replies to tuner commands
+      458 | 00 10 98 - replies to CD commands
+     2393 | 00 12 b8 - replies to MD commands
      3180 | 00 18 ca
 
 ### Length 4
@@ -165,6 +165,25 @@ Contain MD time remaining and possibly some other status:
     byte 9: minutes remaining
     byte 10: seconds remaining
 
+#### "C0 50" / "C8 70" input selection / status
+
+These trigger lots of messages in response but the direct reply looks like:
+
+    >> 07 00 60 c0 50 08 ff 00
+     < 08 00 18 c8 70 08 fe 03 00
+
+Even a simple command like this contains a few mysteries:
+
+    byte 1: (standard) length in bytes
+    byte 2: (standard) always zeros
+    byte 3: 18 (standard?) reply address
+    byte 4: c8 (standard) hifi subsystem reply
+    byte 5: 70 (clearly not the command ID but most of the bytes of it...)
+    byte 6: confirmation that the input ID has changed (in this case to OPTICAL)
+    byte 7: always 0xfe, why?
+    byte 8: high bits seem to change, but always '01' if no change
+    byte 9: guard / padding
+
 ### Some length 13 (0x0d) messages...
 
 #### "0xca" AKA 'timestamp'
@@ -221,12 +240,15 @@ Returned frequently in response to state changes in bundles with 0x05, 0x16 and 
     < 0e 00 18 03 e0 00 01 08 00 ff ff ff ff ff ff
 
     # Some other unknown 0x12s; where byte three is '10' I think we can 
-    #  assume these to be 'second pages'.
+    #  assume some of these to be 'second pages'.
 
     < 12 01 10 01 ff 00 00 40 4c 05 34 00 00 01 01 02
 
+And a response to (something) which contains a recognisable string...
+
     < 12 00 18 c8 6a 44 48 43 2d 4d 44 35 39 35 00 00
     # .. .. .. ..  j  D  H  C  -  M  D  5  9  5 .. ..  # hey that's my hifi!
+
 
 
 ### Length 0x14 / 20  
@@ -277,6 +299,7 @@ These are generated in response to incoming remote _or_ local button codes, seem
     # ll zz 18 c? c1 [code??   ]  V  O  L  U  M  E        N  N [ zeroes  ]
 
 Note the decreasing volume encoded in ASCII (the NN) in the reply.
+
 
 #### Rotations
 
