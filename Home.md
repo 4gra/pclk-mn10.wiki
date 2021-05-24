@@ -17,8 +17,8 @@ This is being tested with:
    * success! we have limited device control and, I think, all we need at the USB layer.
  * mapping functions, etc.
    * lots of message decoding left to do, both to and from the device.
-   * top goals: read and set input source and volume level.
-   * later goals: read MiniDisc and CD-Text; maintain device state; generate events from changes.
+   * <s>top goals: read and set input source and volume level.</s> all done, we have full control of input and volume, and can read them out (though the interface for this is very poor right now)
+   * later goals: read MiniDisc and CD-Text; maintain device state; generate events from changes
  * <s>find the remote control</s> [found it!](https://gist.github.com/4gra/5e738300f8b5aee9ccbf1aba52b987de)
  * ...
  * profit? (lawyers: I'm joking)
